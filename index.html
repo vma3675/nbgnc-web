@@ -1,8 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>NB GNC - Portal de Descargas</title>
 
     <style>
@@ -17,6 +19,7 @@
             background: #f3f4f6;
             color: #222;
             min-height: 100vh;
+
             display: flex;
             align-items: center;
             justify-content: center;
@@ -24,7 +27,7 @@
 
         .container {
             width: 100%;
-            max-width: 900px;
+            max-width: 850px;
             padding: 20px;
         }
 
@@ -41,8 +44,8 @@
         }
 
         .logo h1 {
-            font-size: 34px;
-            letter-spacing: 2px;
+            font-size: 36px;
+            letter-spacing: 3px;
         }
 
         .logo p {
@@ -103,9 +106,10 @@
             display: none;
         }
 
-        /* PORTAL */
+        /* PORTALES */
 
-        #portal-section {
+        #sigas-section,
+        #aeb-section {
             display: none;
         }
 
@@ -155,7 +159,7 @@
         }
 
         .logout {
-            margin-top: 25px;
+            margin-top: 10px;
             background: #eee;
             color: #222;
         }
@@ -172,6 +176,7 @@
         }
 
         @media (max-width: 600px) {
+
             .card {
                 padding: 25px 20px;
             }
@@ -199,7 +204,10 @@
 
     <div class="card">
 
+        <!-- ========================= -->
         <!-- LOGIN -->
+        <!-- ========================= -->
+
         <section id="login-section">
 
             <div class="logo">
@@ -207,27 +215,48 @@
                 <p>Portal de descargas</p>
             </div>
 
-            <div class="form-group">
-                <label for="username">Usuario</label>
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Ingresá tu usuario"
-                >
-            </div>
+            <form onsubmit="login(); return false;">
 
-            <div class="form-group">
-                <label for="password">Contraseña</label>
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Ingresá tu contraseña"
-                >
-            </div>
+                <div class="form-group">
 
-            <button onclick="login()">
-                INGRESAR
-            </button>
+                    <label for="username">
+                        Usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Ingresá tu usuario"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Ingresá tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit">
+                    INGRESAR
+                </button>
+
+            </form>
+
 
             <div id="error-message">
                 Usuario o contraseña incorrectos.
@@ -236,75 +265,170 @@
         </section>
 
 
-        <!-- PORTAL -->
-        <section id="portal-section">
+        <!-- ========================= -->
+        <!-- PORTAL SIGAS -->
+        <!-- ========================= -->
+
+        <section id="sigas-section">
 
             <div class="logo">
+
                 <h1>NB GNC</h1>
-                <p>Portal de descargas</p>
+
+                <p>
+                    Portal de descargas
+                </p>
+
             </div>
+
 
             <div class="welcome">
-                <h2>Bienvenido</h2>
+
+                <h2>
+                    SIGAS / BRC
+                </h2>
+
                 <p>
-                    Desde aquí podés descargar el software,
-                    drivers y manuales para tu escáner.
+                    Archivos para centrales SIGAS 2.4
+                    y BRC Sequent 2.4.
                 </p>
+
             </div>
 
 
-            <!-- ESCÁNER 1 -->
+            <!-- PROGRAMAS -->
+
             <div class="download-box">
 
-                <h3>🔧 Escáner GNC</h3>
+                <h3>
+                    📦 Programas
+                </h3>
 
                 <p>
-                    Archivos necesarios para utilizar el escáner.
+                    Software para interfaz SIGAS / BRC
+                    Sequent 2.4.
                 </p>
 
                 <a
-                    href="#"
+                    href="https://drive.google.com/file/d/1r_vuEavP4HJRQeMXM6fqLNke4T1hCNgj/view?usp=drive_link"
                     class="download-link"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
-                    Software
-                </a>
-
-                <a
-                    href="#"
-                    class="download-link"
-                    target="_blank"
-                >
-                    Drivers
-                </a>
-
-                <a
-                    href="#"
-                    class="download-link"
-                    target="_blank"
-                >
-                    Manual
+                    DESCARGAR PROGRAMAS
                 </a>
 
             </div>
 
 
-            <!-- ACTUALIZACIONES -->
+            <!-- MANUAL -->
 
             <div class="download-box">
 
-                <h3>📦 Actualizaciones</h3>
+                <h3>
+                    📖 Manual
+                </h3>
 
                 <p>
-                    Últimas versiones disponibles del software.
+                    Manual para centrales SIGAS
+                    y BRC Sequent 2.4.
                 </p>
 
                 <a
-                    href="#"
+                    href="https://drive.google.com/file/d/124kaDKG9CgZgwvvIM5mThtCcjTvZGSsZ/view?usp=drive_link"
                     class="download-link"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
-                    Descargar actualización
+                    DESCARGAR MANUAL
+                </a>
+
+            </div>
+
+
+            <!-- DRIVERS -->
+
+            <div class="download-box">
+
+                <h3>
+                    🔌 Drivers
+                </h3>
+
+                <p>
+                    Drivers necesarios para la interfaz.
+                </p>
+
+                <a
+                    href="https://drive.google.com/file/d/1cC_wyERIycnYUDcJf_ht5wZHnh5rmx2T/view?usp=drive_link"
+                    class="download-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    DESCARGAR DRIVERS
+                </a>
+
+            </div>
+
+
+            <button
+                class="logout"
+                onclick="logout()"
+            >
+                CERRAR SESIÓN
+            </button>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- PORTAL AEB -->
+        <!-- ========================= -->
+
+        <section id="aeb-section">
+
+            <div class="logo">
+
+                <h1>NB GNC</h1>
+
+                <p>
+                    Portal de descargas
+                </p>
+
+            </div>
+
+
+            <div class="welcome">
+
+                <h2>
+                    AEB
+                </h2>
+
+                <p>
+                    Programas, drivers, manuales
+                    y videos tutoriales.
+                </p>
+
+            </div>
+
+
+            <div class="download-box">
+
+                <h3>
+                    📦 Paquete completo AEB
+                </h3>
+
+                <p>
+                    Incluye programas GNC, drivers MP48,
+                    manuales y videos tutoriales.
+                </p>
+
+                <a
+                    href="https://1drv.ms/u/c/197bc430f78fc69b/IQCbxo_3MMR7IIAZawAAAAAAAX-RLCE62fIfpT8YtcUA3IE?e=fdTC69"
+                    class="download-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    DESCARGAR ARCHIVOS AEB
                 </a>
 
             </div>
@@ -321,6 +445,7 @@
 
     </div>
 
+
     <footer>
         © 2026 NB GNC
     </footer>
@@ -333,49 +458,99 @@
     function login() {
 
         const username =
-            document.getElementById("username").value;
+            document.getElementById("username")
+            .value
+            .trim()
+            .toUpperCase();
 
         const password =
-            document.getElementById("password").value;
+            document.getElementById("password")
+            .value;
+
+
+        const loginSection =
+            document.getElementById("login-section");
+
+        const sigasSection =
+            document.getElementById("sigas-section");
+
+        const aebSection =
+            document.getElementById("aeb-section");
+
+        const errorMessage =
+            document.getElementById("error-message");
+
 
         /*
-         * Usuario y contraseña iniciales.
-         * Después podemos cambiarlos.
+         * Ocultamos todo antes de comprobar
+         */
+
+        sigasSection.style.display = "none";
+        aebSection.style.display = "none";
+
+
+        /*
+         * USUARIO SIGAS
          */
 
         if (
-            username === "NBGNC" &&
+            username === "SIGAS" &&
             password === "2026"
         ) {
 
-            document.getElementById("login-section")
-                .style.display = "none";
+            loginSection.style.display = "none";
+            sigasSection.style.display = "block";
 
-            document.getElementById("portal-section")
-                .style.display = "block";
+            errorMessage.style.display = "none";
 
-            document.getElementById("error-message")
-                .style.display = "none";
-
-        } else {
-
-            document.getElementById("error-message")
-                .style.display = "block";
-
+            return;
         }
+
+
+        /*
+         * USUARIO AEB
+         */
+
+        if (
+            username === "AEB" &&
+            password === "2026"
+        ) {
+
+            loginSection.style.display = "none";
+            aebSection.style.display = "block";
+
+            errorMessage.style.display = "none";
+
+            return;
+        }
+
+
+        /*
+         * LOGIN INCORRECTO
+         */
+
+        errorMessage.style.display = "block";
+
     }
 
 
     function logout() {
 
-        document.getElementById("portal-section")
+        document.getElementById("sigas-section")
+            .style.display = "none";
+
+        document.getElementById("aeb-section")
             .style.display = "none";
 
         document.getElementById("login-section")
             .style.display = "block";
 
-        document.getElementById("username").value = "";
-        document.getElementById("password").value = "";
+
+        document.getElementById("username")
+            .value = "";
+
+        document.getElementById("password")
+            .value = "";
 
     }
 
@@ -383,3 +558,4 @@
 
 </body>
 </html>
+```
