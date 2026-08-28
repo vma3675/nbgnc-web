@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NB GNC - Portal de Descargas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f4f6;
+            color: #222;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 34px;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* LOGIN */
+
+        #login-section {
+            max-width: 420px;
+            margin: auto;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #333;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        #error-message {
+            color: #c62828;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* PORTAL */
+
+        #portal-section {
+            display: none;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        .download-box {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .download-box h3 {
+            margin-bottom: 8px;
+        }
+
+        .download-box p {
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .download-link {
+            display: inline-block;
+            text-decoration: none;
+            background: #222;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .download-link:hover {
+            background: #444;
+        }
+
+        .logout {
+            margin-top: 25px;
+            background: #eee;
+            color: #222;
+        }
+
+        .logout:hover {
+            background: #ddd;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px 20px;
+            }
+
+            .logo h1 {
+                font-size: 28px;
+            }
+
+            .welcome h2 {
+                font-size: 24px;
+            }
+
+            .download-link {
+                display: block;
+                text-align: center;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- LOGIN -->
+        <section id="login-section">
+
+            <div class="logo">
+                <h1>NB GNC</h1>
+                <p>Portal de descargas</p>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Usuario</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Ingresá tu usuario"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Ingresá tu contraseña"
+                >
+            </div>
+
+            <button onclick="login()">
+                INGRESAR
+            </button>
+
+            <div id="error-message">
+                Usuario o contraseña incorrectos.
+            </div>
+
+        </section>
+
+
+        <!-- PORTAL -->
+        <section id="portal-section">
+
+            <div class="logo">
+                <h1>NB GNC</h1>
+                <p>Portal de descargas</p>
+            </div>
+
+            <div class="welcome">
+                <h2>Bienvenido</h2>
+                <p>
+                    Desde aquí podés descargar el software,
+                    drivers y manuales para tu escáner.
+                </p>
+            </div>
+
+
+            <!-- ESCÁNER 1 -->
+            <div class="download-box">
+
+                <h3>🔧 Escáner GNC</h3>
+
+                <p>
+                    Archivos necesarios para utilizar el escáner.
+                </p>
+
+                <a
+                    href="#"
+                    class="download-link"
+                    target="_blank"
+                >
+                    Software
+                </a>
+
+                <a
+                    href="#"
+                    class="download-link"
+                    target="_blank"
+                >
+                    Drivers
+                </a>
+
+                <a
+                    href="#"
+                    class="download-link"
+                    target="_blank"
+                >
+                    Manual
+                </a>
+
+            </div>
+
+
+            <!-- ACTUALIZACIONES -->
+
+            <div class="download-box">
+
+                <h3>📦 Actualizaciones</h3>
+
+                <p>
+                    Últimas versiones disponibles del software.
+                </p>
+
+                <a
+                    href="#"
+                    class="download-link"
+                    target="_blank"
+                >
+                    Descargar actualización
+                </a>
+
+            </div>
+
+
+            <button
+                class="logout"
+                onclick="logout()"
+            >
+                CERRAR SESIÓN
+            </button>
+
+        </section>
+
+    </div>
+
+    <footer>
+        © 2026 NB GNC
+    </footer>
+
+</div>
+
+
+<script>
+
+    function login() {
+
+        const username =
+            document.getElementById("username").value;
+
+        const password =
+            document.getElementById("password").value;
+
+        /*
+         * Usuario y contraseña iniciales.
+         * Después podemos cambiarlos.
+         */
+
+        if (
+            username === "NBGNC" &&
+            password === "2026"
+        ) {
+
+            document.getElementById("login-section")
+                .style.display = "none";
+
+            document.getElementById("portal-section")
+                .style.display = "block";
+
+            document.getElementById("error-message")
+                .style.display = "none";
+
+        } else {
+
+            document.getElementById("error-message")
+                .style.display = "block";
+
+        }
+    }
+
+
+    function logout() {
+
+        document.getElementById("portal-section")
+            .style.display = "none";
+
+        document.getElementById("login-section")
+            .style.display = "block";
+
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+
+    }
+
+</script>
+
+</body>
+</html>
